@@ -1,21 +1,21 @@
 ## Setup
-### [Installation (for developers)](Installation-(for-developers))
-### [Installation (for users)](Installation-(for-users))
+- [Installation (for developers)](Installation-(for-developers))
+- [Installation (for users)](Installation-(for-users))
 
 ## Basics
-### [Registering and using a component](Registering-and-using-a-component)
-### [Attaching components](Attaching components)
+- [Registering and using a component](Registering-and-using-a-component)
+- [Attaching components](Attaching-components)
 
 ## Modules
 
 ### Generic Modules
-#### Base (core module)
-#### Utilities
+- [Base (core module)](Base-(core-module))
+- [Utilities](Utilities)
 
 ### Provider Modules
-#### Entities
-#### Items
-#### Worlds
-#### Saves (levels)
-#### Chunks
-#### Blocks
+- [Entities](Cardinal-Components-Entity)
+- [Items](Cardinal-Components-Item)
+- [Worlds](Cardinal-Components-World)
+- [Saves (levels)](Cardinal-Components-Level)
+- [Chunks](Cardinal-Components-Chunk)
+- [Blocks](Cardinal-Components-Block)
