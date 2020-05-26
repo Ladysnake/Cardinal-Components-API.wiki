@@ -26,7 +26,7 @@ repositories {
 }
 ```
 
-This maven repository contains binaries for every version since 2.3.5 (MC 1.15). It may eventually be replaced with the [dedicated maven](#OnyxStudios-Maven) if/when upload to the latter gets fixed.
+This maven repository contains binaries for every version since 2.3.5 (MC 1.15). It may eventually be replaced with the OnyxStudios maven if/when upload to the latter gets fixed.
 
 ## Jitpack
 
