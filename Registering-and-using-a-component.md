@@ -16,19 +16,16 @@ class RandomIntComponent implements IntComponent {
 All that is left is to actually use that component.
 
 Components are provided by various objects through the `ComponentProvider` interface. 
-To interact with those, you need to register your component type, using `ComponentRegistry.registerIfAbsent`;
-the resulting `ComponentType` instance is used as a key for component providers.
+To interact with those, you need to obtain a `ComponentType` instance - a unique key made up of an identifier and of the component's type information. Such an instance can be retrieved in a few ways, all using the `ComponentRegistry`. Note that the same `Component` implementation can be reused between several `ComponentType`s.
+
+Most commonly, mods use `ComponentRegistry#getOrRegister(Identifier, Class)`. This method must be called at least once to make the component usable in a game instance, but it can be called an arbitrary amount of times with no side-effects. If your mod uses *another mod's* component, you may not want to (or may not be able to) register it yourself - in which case you can use one of the other `get` methods.
 
 ```java
+// retrieving a type for my component or for a required dependency's
 public static final ComponentType<IntComponent> MAGIK = 
         ComponentRegistry.INSTANCE.registerIfAbsent(new Identifier("mymod:magik"), IntComponent.class);
 
-public static void useMagik(ComponentProvider provider) {
-    // Retrieve a provided component
-    int magik = MAGIK.get(provider).getValue();
-    // Or, if the provider is not guaranteed to provide that component:
-    int magik = MAGIK.maybeGet(provider).map(IntComponent::getValue).orElse(0);
-    // ...
-}
+// retrieving a component type registered by an optional dependency
+public static final Lazy<Optional<ComponentType<?>>> BLUE = 
+        ComponentRegistry.INSTANCE.getLazyOptional(new Identifier("theirmod:blue"));
 ```
-*Note: a component class can be reused for several component types*
