@@ -1,5 +1,3 @@
-# User Install
-
 **It is normally not required for users to install Cardinal Components API**, as mods should bundle it with their own releases. If a built jar is still needed, either because a mod did not bundle it or because a newer version than bundled is required (eg. critical bugfix), there are 2 main ways of obtaining it.
 
 ## Github releases
