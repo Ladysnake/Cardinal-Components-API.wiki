@@ -1,3 +1,6 @@
+## [Home](Home)
+- [Wiki Structure](Home#wiki-structure)
+
 ## Setup
 - [Installation (for developers)](Installation-(for-developers))
 - [Installation (for users)](Installation-(for-users))
