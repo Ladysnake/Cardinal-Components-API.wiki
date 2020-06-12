@@ -17,7 +17,7 @@ public final class TestStaticComponentInitializer implements StaticXComponentIni
     
     @Override
     public Collection<Identifier> getSupportedComponentTypes() {
-        return Arrays.asList(new Identifier(mymod:my_component_type), ...);
+        return Arrays.asList(new Identifier("mymod:my_component_type"), ...);
     }
 
     @Override
