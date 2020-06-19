@@ -13,17 +13,24 @@ These components will have runtime-generated dedicated fields in the relevant co
 
 Those entrypoints are typically implemented as follows:
 ```java
-public final class TestStaticComponentInitializer implements StaticXComponentInitializer {
-    
-    @Override
-    public Collection<Identifier> getSupportedComponentTypes() {
-        return Arrays.asList(new Identifier("mymod:my_component_type"), ...);
-    }
+public final class MyComponents implements XComponentInitializer[, YComponentInitializer...] {
+    public static final ComponentType<MyComponent> MY_COMPONENT = ...;
 
     @Override
     public void registerXComponentFactories(XComponentFactoryRegistry registry) {
-        registry.register(MyComponent.TYPE, MyComponent::new);
+        registry.register(MY_COMPONENT, MyComponent::new);
     }
 }
 ```
-where `MyComponent.TYPE` is a `ComponentType` initialized with `ComponentRegistry.registerIfAbsent`. The `ComponentType` initialization is purposefully segregated from the initializer class, to avoid registering it before `getSupportedComponentTypes` is called (this would cause a crash due to circular loading).
+Where `X` is one of the possible component providers (eg. `EntityComponentInitializer`, `ItemComponentInitializer`...).
+
+The component registrar should then be added as an entrypoint to the `fabric.mod.json` file, with the component module's name as a key. For example:
+```json
+{
+  "entrypoints": {
+    "cardinal-components-entity": [
+      "a.b.c.MyComponents"
+    ]
+  }
+}
+```
