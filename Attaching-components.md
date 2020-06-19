@@ -1,3 +1,5 @@
+**Previous page:** [Registering and using a component](Registering-and-using-a-component)
+
 ## Dynamic Registration
 Before version 2.4 of Cardinal Components, the only way of attaching components was using events. When a `ComponentProvider` is constructed, an event is fired with a `ComponentContainer` passed in. Registered callbacks can then add the components they want to the container.
 
@@ -8,10 +10,9 @@ XComponentCallback.EVENT.register((provider, components) -> components.put(myCom
 
 
 ## Static Registration
-Since 2.4, components can be declared and attached statically through a `StaticComponentInitializer`.
-These components will have runtime-generated dedicated fields in the relevant component containers, guaranteeing a `ComponentType#get` performance comparable to direct field access. Instead of callbacks, entrypoints register component factories that will be used to initialize said fields.
+Instead of callbacks, static components use component factories that will be used to initialize said fields.
 
-Those entrypoints are typically implemented as follows:
+Those factories are registered through dedicated entrypoints, which are typically implemented as follows:
 ```java
 public final class MyComponents implements XComponentInitializer[, YComponentInitializer...] {
     public static final ComponentType<MyComponent> MY_COMPONENT = ...;
