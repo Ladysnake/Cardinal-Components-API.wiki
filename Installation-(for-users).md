@@ -4,7 +4,7 @@
 
 Built jars can be found for every version in the [Releases tab on GitHub](https://github.com/OnyxStudios/Cardinal-Components-API/releases). Just find the version you need, then click on the `Cardinal-Components-API-<VERSION>` link in the `assets` drop-down.
 
-![Guide to download from github](https://cdn.discordapp.com/attachments/480701537216233483/714777828029235210/unknown.png)
+![Guide to download from github](assets/github-download.png)
 
 ## Curseforge
 
