@@ -3,6 +3,7 @@ This module allows mods to attach components to `World` objects. World component
 ## Vanilla Alternative: `PersistentState`
 ```diff
 + No dependency required
++ Slightly easier to setup (no registration)
 - Only exists on `ServerWorld` - cannot be synchronized, requires casting to use
 - Must extend the `PersistentState` abstract class
 ```
