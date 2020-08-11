@@ -23,3 +23,6 @@ Mods can also register a [`BlockComponentProvider`](https://github.com/OnyxStudi
 - World data (eg. chunk or world components storing regions)
 - Block Entities at other positions (eg. multiblocks where all the data is stored in a single entity)
 - The queried side (returning a different component based on the side)
+
+## General Advice
+**It is strongly advised to actively invalidate component instances rather than to just stop providing them.** Block lookups are expensive, so some systems may prefer caching components (eg. a pipe could store references to adjacent inventories). If a block stops providing a component for any internal reason (eg. a machine being reconfigured to shut down one side), it should ensure existing component instances cannot have further visible effects.
