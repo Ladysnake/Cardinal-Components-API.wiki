@@ -8,6 +8,7 @@
 ## Basics
 - [Registering and using a component](Registering-and-using-a-component)
 - [Attaching components](Attaching-components)
+- [Synchronizing components](Synchronizing-components)
 
 ## Modules
 
