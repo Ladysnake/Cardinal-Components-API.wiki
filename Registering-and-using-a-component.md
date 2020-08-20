@@ -51,7 +51,7 @@ Then, to retrieve the [`ComponentKey`](https://github.com/OnyxStudios/Cardinal-C
 ```java
 // retrieving a type for my component or for a required dependency's
 public static final ComponentKey<IntComponent> MAGIK = 
-        ComponentRegistry.INSTANCE.registerStatic(new Identifier("mymod", "magik"), IntComponent.class);
+        ComponentRegistryV3.INSTANCE.getOrCreate(new Identifier("mymod", "magik"), IntComponent.class);
 ```
 
 ### Retrieval of an already registered type
