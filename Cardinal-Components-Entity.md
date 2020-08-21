@@ -12,8 +12,16 @@ Instead of components attached to entities, one can use Mixin to implement an in
 ```
 
 ## Features
+### Registration
+Entity components are registered by an [`EntityComponentInitializer`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-entity/src/main/java/dev/onyxstudios/cca/api/v3/entity/EntityComponentInitializer.java), exposed as `cardinal-components-entity` in the mod json (more information on the [component registration page](https://github.com/OnyxStudios/Cardinal-Components-API/wiki/Attaching-components#static-registration)).
+
+Component factories are registered per entity class, thereby attaching components to all instances of that class and of its subclasses.
+Registering a factory to both a class and its subclass will cause the latter factory to override the former, letting you eg. use a different implementation for players than for entities.
+
+Instead of a specific class, you can also register a component factory with a `Predicate<Class<? extends Entity>>`. This lets you use your own criteria like "implements a specific interface".
+
 ### Synchronization
-Entity components be automatically synchronized from the server to the client by implementing [`EntitySyncedComponent`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-entity/src/main/java/nerdhub/cardinal/components/api/util/sync/EntitySyncedComponent.java) (legacy), or [`AutoSyncedComponent`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-base/src/main/java/dev/onyxstudios/cca/api/v3/component/AutoSyncedComponent.java) (V3) - more information is available on [the dedicated page](Synchronizing-components).
+Entity components be automatically synchronized from the server to the client by implementing [`EntitySyncedComponent`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-entity/src/main/java/nerdhub/cardinal/components/api/util/sync/EntitySyncedComponent.java) (legacy), or [`AutoSyncedComponent`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-base/src/main/java/dev/onyxstudios/cca/api/v3/component/AutoSyncedComponent.java) (V3) - more information is available on [the component synchronization page](Synchronizing-components).
 
 ### Player Respawn
 
@@ -47,8 +55,8 @@ public final class MyComponents implements EntityComponentInitializer {
         registry.setRespawnCopyStrategy(BLUE, RespawnCopyStrategy.INVENTORY);
 
         // Scenario 4:
-        // Add the component to every entity
-        registry.registerFor(Entity.class, RED, e -> new RandomIntComponent());
+        // Add the component to every entity with an inventory
+        registry.registerFor(c -> Inventory.class::isAssignableFrom, RED, e -> new RandomIntComponent());
         // Add a specialized component to every instance of PlayerEntity without specifying a strategy
         // The attached component can implement PlayerComponent to customize respawn copying
         registry.registerForPlayers(RED, PlayerIntComponent::new);
