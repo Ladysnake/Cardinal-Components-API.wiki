@@ -31,7 +31,7 @@ Mods can choose when and how components are copied when the player respawns. The
 - [`LOSSLESS_ONLY`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-entity/src/main/java/nerdhub/cardinal/components/api/util/RespawnCopyStrategy.java#L75): **copy the component's data only if the player is cloned losslessly** (eg. return from the End). This should be used for data that resets on death, like health or food.
 - [`NEVER_COPY`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-entity/src/main/java/nerdhub/cardinal/components/api/util/RespawnCopyStrategy.java#L86): this strategy is **not** recommended by itself, as it leads to components losing their data for no apparent reason. It can however be used in conjunction with a [`PlayerCopyCallback`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-entity/src/main/java/nerdhub/cardinal/components/api/event/PlayerCopyCallback.java) if you have some highly custom logic.
 
-If you want more control, you can pass your own `RespawnCopyStrategy`. This is useful if you want partial losses, like losing just a few levels on death. Alternatively, you can implement [`PlayerComponent`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-entity/src/main/java/dev/onyxstudios/cca/api/v3/entity/PlayerComponent.java) on your component and not set a respawn strategy (a set `RespawnCopyStrategy` will take precedence). Your component's `shouldCopyForRespawn` and `copyForRespawn` methods will then be called instead to perform the copy.
+If you want more control, you can pass your own `RespawnCopyStrategy`. This is useful if you want partial losses, like losing just a few levels on death. Alternatively, you can implement [`PlayerComponent`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-entity/src/main/java/dev/onyxstudios/cca/api/v3/entity/PlayerComponent.java) on your component and not set a respawn strategy (a set `RespawnCopyStrategy` will take precedence). Your component's `shouldCopyForRespawn` and `copyForRespawn` methods will then be called instead when performing the copy.
 
 Setting a `RespawnCopyStrategy` is done in [`EntityComponents`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-entity/src/main/java/nerdhub/cardinal/components/api/util/EntityComponents.java) (legacy) or during registration to an [`EntityComponentFactoryRegistry`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-entity/src/main/java/dev/onyxstudios/cca/api/v3/entity/EntityComponentFactoryRegistry.java#L77-L101).
 
@@ -56,7 +56,7 @@ public final class MyComponents implements EntityComponentInitializer {
 
         // Scenario 4:
         // Add the component to every entity with an inventory
-        registry.registerFor(c -> Inventory.class::isAssignableFrom, RED, e -> new RandomIntComponent());
+        registry.registerFor(Inventory.class::isAssignableFrom, RED, e -> new RandomIntComponent());
         // Add a specialized component to every instance of PlayerEntity without specifying a strategy
         // The attached component can implement PlayerComponent to customize respawn copying
         registry.registerForPlayers(RED, PlayerIntComponent::new);
