@@ -55,11 +55,11 @@ public static final ComponentKey<IntComponent> MAGIK =
 ```
 
 ### Retrieval of an already registered type
-If your mod uses *another mod's* component, you may not want to (or may not be able to) register it yourself - in which case you can use the `get` method. In this case, you may also be interested in [`ComponentRegisteredCallback`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-base/src/main/java/nerdhub/cardinal/components/api/event/ComponentRegisteredCallback.java).
+If your mod uses *another mod's* component, you may not want to (or may not be able to) register it yourself - in which case you can use the `get` method (note that it returns `null` if the component was not registered). In this case, you may also be interested in [`ComponentRegisteredCallback`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-base/src/main/java/nerdhub/cardinal/components/api/event/ComponentRegisteredCallback.java).
 
 ```java
 // retrieving a component type registered by an optional dependency
-public static final Lazy</*@Nullable*/ComponentType<?>> BLUE = 
+public static final Lazy<@Nullable ComponentKey<?>> BLUE = 
         new Lazy<>(() -> ComponentRegistry.INSTANCE.get(new Identifier("theirmod:blue")));
 ```
 
