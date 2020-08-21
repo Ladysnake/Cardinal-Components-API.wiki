@@ -1,7 +1,11 @@
 This module has two purposes, allowing mods to attach components to `BlockEntity` objects and to expose them dynamically through blocks.
 
 ## V1/V2 API (legacy)
-Blocks implement the `BlockComponentProvider` interface instead of the regular `ComponentProvider`. Custom blocks may re-implement that interface themselves to provide components independently of the presence of a BlockEntity. Usually the block simply proxies its Block Entity, however the Block Entity does not need to implement `BlockComponentProvider` if the block already has a custom implementation.
+Blocks implement the `BlockComponentProvider` interface instead of the regular `ComponentProvider`. Custom blocks may re-implement that interface themselves to provide components independently of the presence of a BlockEntity. Usually the block simply proxies its Block Entity, however the Block Entity does not need to implement `BlockComponentProvider` if the block already has a custom implementation. The module also includes [several utility classes](https://github.com/OnyxStudios/Cardinal-Components-API/tree/master/cardinal-components-block/src/main/java/nerdhub/cardinal/components/api/util/sided) to help with providing block components.
+
+Components are entirely compatible with [LibBlockAttributes](https://github.com/AlexIIL/LibBlockAttributes)' attributes.
+Since `Component` is an interface, any attribute instance can easily implement it. Conversely, making an `Attribute`
+for an existing `Component` should be as simple as calling `Attributes.create(MyComponent.class)`.
 
 *This version of the API does not allow attaching components to existing (eg. vanilla) blocks.*
 
