@@ -1,17 +1,6 @@
 This module allows mods to attach components to `Entity` objects. Those components will be saved automatically with the entity.
 
-## Vanilla Alternative: Mixins
-Instead of components attached to entities, one can use Mixin to implement an interface on the desired entity class and inject into its serialization methods.
-
-```diff
-+ No dependency required
-- Requires at least as much setup as components
-- Less maintainable
-- Needs more mixins to handle player respawns
-- Needs a lot more mixins to handle synchronization
-```
-
-## Features
+## Usage
 ### Registration
 Entity components are registered by an [`EntityComponentInitializer`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-entity/src/main/java/dev/onyxstudios/cca/api/v3/entity/EntityComponentInitializer.java), exposed as `cardinal-components-entity` in the mod json (more information on the [component registration page](https://github.com/OnyxStudios/Cardinal-Components-API/wiki/Attaching-components#static-registration)).
 
@@ -34,6 +23,17 @@ Mods can choose when and how components are copied when the player respawns. The
 If you want more control, you can pass your own `RespawnCopyStrategy`. This is useful if you want partial losses, like losing just a few levels on death. Alternatively, you can implement [`PlayerComponent`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-entity/src/main/java/dev/onyxstudios/cca/api/v3/entity/PlayerComponent.java) on your component and not set a respawn strategy (a set `RespawnCopyStrategy` will take precedence). Your component's `shouldCopyForRespawn` and `copyForRespawn` methods will then be called instead when performing the copy.
 
 Setting a `RespawnCopyStrategy` is done in [`EntityComponents`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-entity/src/main/java/nerdhub/cardinal/components/api/util/EntityComponents.java) (legacy) or during registration to an [`EntityComponentFactoryRegistry`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-entity/src/main/java/dev/onyxstudios/cca/api/v3/entity/EntityComponentFactoryRegistry.java#L77-L101).
+
+## Vanilla Alternative: Mixins
+Instead of components attached to entities, one can use Mixin to implement an interface on the desired entity class and inject into its serialization methods.
+
+```diff
++ No dependency required
+- Requires at least as much setup as components
+- Less maintainable
+- Needs more mixins to handle player respawns
+- Needs a lot more mixins to handle synchronization
+```
 
 ## Examples
 ```java
