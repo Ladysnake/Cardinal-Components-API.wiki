@@ -25,7 +25,7 @@ If your component is updated atomically, through a single method, you can add th
 
     public void setValue(int value) {
         this.value = value;
-        MyComponents.MAGIK.sync(this.provider); // replace with the right key for this component
+        MyComponents.MAGIK.sync(this.provider); // assuming MAGIK is the right key for this component
     }
 ```
 However, if your component gets updated *several times per tick*, you should synchronize externally to avoid spamming packets:
