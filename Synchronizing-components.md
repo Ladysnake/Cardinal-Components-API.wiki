@@ -61,7 +61,7 @@ Let's say your `IntComponent` stores how many spells a player can cast. If you b
 
 **Remember: any unnecessary information is both a burden on the network, and an opportunity for players to cheat!**
 
-## Customizing synced data
+## Customizing synchronized data
 
 When you trigger component synchronization yourself, you may not always want the default full sync behaviour. For example, you may have a lot of data and want to sync only a subset of it, or you may want to play visual effects on the client when they receive the packet. The `syncOp` parameter gives you this additional flexibility without custom packets.
 
@@ -73,13 +73,14 @@ public class SyncedIntComponent implements IntComponent, AutoSyncedComponent {
     public static final int INCREASE_VALUE = 1;
     private int value;
 
+    @Override // overrides a hypothetical method in IntComponent
     public void increment() {
         this.value++;
         // Pass a custom value for syncOp
         MyComponents.MAGIK.sync(this.provider, INCREASE_VALUE);
     }
 
-        @Override
+    @Override
     public void writeToPacket(PacketByteBuf buf, ServerPlayerEntity player, int syncOp) {
         buf.writeVarInt(this.value);
         // Write different information to the packet based on syncOp
