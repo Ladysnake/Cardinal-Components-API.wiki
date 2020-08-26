@@ -67,7 +67,7 @@ When you trigger component synchronization yourself, you may not always want the
 
 You can use the `syncOp` value to carry whatever information you want. **The only rule is that a value of `0` triggers the default sync behaviour.**
 
-For example, if you want to play particle effects when the counter increases:
+For example, if you want to play particle effects when a counter increases:
 ```java
 public class SyncedIntComponent implements IntComponent, AutoSyncedComponent {
     public static final int INCREASE_VALUE = 1;
