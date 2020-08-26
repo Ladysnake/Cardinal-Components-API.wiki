@@ -1,4 +1,4 @@
-Storing data is all well and good, but sometimes you need clients to be aware of what you put there. Most often it will be for visual effects, although it can be required for various clientside behaviour like player movement.
+Storing data is all well and good, but sometimes you need clients to be aware of what you put there. Most often it will be for visual effects, although it can be required for various clientside behaviour like player movement. While you can set up your own packets and callbacks to keep your players updated, Cardinal Components API offers you facilities to handle synchronization with little to no effort.
 
 ## Synchronizing a Component
 
@@ -41,7 +41,7 @@ BikeshedComponents.FLUID.sync(provider);
 Often, only a subset of the full data needs to be synchronized. To avoid unnecessarily bloated packets, you should override the `writeToPacket` and `readFromPacket` methods:
 ```java
     @Override
-    public void writeToPacket(PacketByteBuf buf) {
+    public void writeToPacket(PacketByteBuf buf, ServerPlayerEntity player, int syncOp) {
         buf.writeVarInt(this.value); // only synchronize the information you need!
     }
 
@@ -54,9 +54,45 @@ Often, only a subset of the full data needs to be synchronized. To avoid unneces
 Let's say your `IntComponent` stores how many spells a player can cast. If you broadcast that information to everyone on a PvP server (without an intended way of visualizing it), not only are you sending lots of unnecessary packets, but someone with a cheat mod could get an unfair advantage. This problem can be solved by overriding the `shouldSyncWith` method:
 ```java
     @Override
-    public void shouldSyncWith(ServerPlayerEntity player) {
+    public void shouldSyncWith(ServerPlayerEntity player, int syncOp) {
         return player == this.provider; // only sync with the provider itself
     }
 ```
 
 **Remember: any unnecessary information is both a burden on the network, and an opportunity for players to cheat!**
+
+## Customizing synced data
+
+When you trigger component synchronization yourself, you may not always want the default full sync behaviour. For example, you may have a lot of data and want to sync only a subset of it, or you may want to play visual effects on the client when they receive the packet. The `syncOp` parameter gives you this additional flexibility without custom packets.
+
+You can use the `syncOp` value to carry whatever information you want. **The only rule is that a value of `0` triggers the default sync behaviour.**
+
+For example, if you want to play particle effects when the counter increases:
+```java
+public class SyncedIntComponent implements IntComponent, AutoSyncedComponent {
+    public static final int INCREASE_VALUE = 1;
+    private int value;
+
+    public void increment() {
+        this.value++;
+        // Pass a custom value for syncOp
+        MyComponents.MAGIK.sync(this.provider, INCREASE_VALUE);
+    }
+
+        @Override
+    public void writeToPacket(PacketByteBuf buf, ServerPlayerEntity player, int syncOp) {
+        buf.writeVarInt(this.value);
+        // Write different information to the packet based on syncOp
+        buf.writeBoolean(syncOp == INCREASE_VALUE);
+    }
+
+    @Override
+    public void readFromPacket(PacketByteBuf buf) {
+        this.value = buf.readVarInt();
+
+        // Only play particle effects if the synchronization was triggered by increment()
+        if (buf.readBoolean()) {
+            MinecraftClient.getInstance().particleManager.addEmitter(entity, ParticleTypes.TOTEM_OF_UNDYING, 20);
+        }
+    }
+}
