@@ -12,6 +12,9 @@ Instead of a specific class, you can also register a component factory with a `P
 ### Synchronization
 Entity components be automatically synchronized from the server to the client by implementing [`EntitySyncedComponent`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-entity/src/main/java/nerdhub/cardinal/components/api/util/sync/EntitySyncedComponent.java) (legacy), or [`AutoSyncedComponent`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-base/src/main/java/dev/onyxstudios/cca/api/v3/component/AutoSyncedComponent.java) (V3) - more information is available on [the component synchronization page](Synchronizing-components).
 
+### Ticking
+Entity components support both server and client ticking. Components get ticked right after the entity they are attached to, provided the latter gets ticked through `(Server/Client)World#tickEntity`.
+
 ### Player Respawn
 
 Mods can choose when and how components are copied when the player respawns. The most straightforward way to do so is by selecting a pre-defined [`RespawnCopyStrategy`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-entity/src/main/java/nerdhub/cardinal/components/api/util/RespawnCopyStrategy.java) among the following:
