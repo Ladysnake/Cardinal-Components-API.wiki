@@ -8,4 +8,4 @@ Built jars can be found for every version in the [Releases tab on GitHub](https:
 
 ## Curseforge
 
-Cardinal Components is [available on Curseforge](https://www.curseforge.com/minecraft/mc-mods/cardinal-components), although recent releases are not available yet. If you are a mod developer, you may still want to link to that page by declaring Cardinal Components as an *embedded library* of your mod.
+Cardinal Components is also [available on Curseforge](https://www.curseforge.com/minecraft/mc-mods/cardinal-components). If you are a mod developer, you may want to link to that page by declaring Cardinal Components as an *embedded library* of your mod.
