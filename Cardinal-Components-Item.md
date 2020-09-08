@@ -4,10 +4,10 @@ This module allows mods to attach components to `ItemStack` instances. Item comp
 ### Registration
 Item components are registered by an [`ItemComponentInitializer`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-item/src/main/java/dev/onyxstudios/cca/api/v3/item/ItemComponentInitializer.java), exposed as `cardinal-components-item` in the mod json (more information on the [component registration page](https://github.com/OnyxStudios/Cardinal-Components-API/wiki/Attaching-components#static-registration)).
 
-Component factories can be registered either to all stacks, or to all stacks of a given `Item`.
-Registering a factory to both all stacks and to specific items will cause the latter factory to override the former, letting you eg. use a different implementation for tools than for other items.
+Component factories can be registered to all stacks of a given `Item`, using its identifier. You can also register a component factory with a `Predicate<Item>`, which lets you use your own criteria like "implements a specific interface" or "cannot be stacked" (or even to all items, although this is discouraged for performance reasons).
+Registering a factory using both a predicate and an item ID will cause the latter factory to override the former, letting you eg. use a different implementation for your tools than for other.
 
-Instead of a specific item identifier, you can also register a component factory with a `Predicate<Item>`. This lets you use your own criteria like "implements a specific interface".
+**If you attach a component to a significant amount of stacks, you really need to minimize your component's impact!** This can be done by not writing default values in `writeToNbt` (speeds up serialization and avoids save file bloat), and by implementing `CopyableComponent` (speeds up stack copies).
 
 ### Synchronization
 Item components are automatically and systematically synchronized whenever their stack is. The `AutoSyncedComponent` interface has *no effect* when the component is attached to a stack.
