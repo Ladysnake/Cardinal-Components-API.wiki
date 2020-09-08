@@ -21,5 +21,6 @@
 - [Items](Cardinal-Components-Item)
 - [Worlds](Cardinal-Components-World)
 - [Saves (levels)](Cardinal-Components-Level)
+- [Scoreboard and Teams](Cardinal-Components-Scoreboard)
 - [Chunks](Cardinal-Components-Chunk)
 - [Blocks](Cardinal-Components-Block)
