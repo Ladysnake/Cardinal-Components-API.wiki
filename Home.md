@@ -72,6 +72,12 @@ Allows attaching components to `WorldProperties`, effectively used for global da
 
 **module ref:** `cardinal-components-level`
 
+##### **[Scoreboard and teams](Cardinal-Components-Scoreboard)**
+
+Allows attaching components to `Scoreboard`s and `Team`s. Can be used for global data storage.
+
+**module ref:** `cardinal-components-scoreboard`
+
 ##### **[Chunks](Cardinal-Components-Chunk)**
 
 Allows attaching components to `Chunk`s.
