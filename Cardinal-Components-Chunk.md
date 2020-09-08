@@ -7,6 +7,9 @@ Chunk components are registered by a [`ChunkComponentInitializer`](https://githu
 ### Synchronization
 Chunk components can be automatically synchronized from the server to the client by implementing [`ChunkSyncedComponent`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-chunk/src/main/java/nerdhub/cardinal/components/api/util/sync/ChunkSyncedComponent.java) (legacy), or [`AutoSyncedComponent`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-base/src/main/java/dev/onyxstudios/cca/api/v3/component/AutoSyncedComponent.java) (V3) - more information is available on [the component synchronization page](Synchronizing-components).
 
+### Ticking
+Chunk components support [server](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-base/src/main/java/dev/onyxstudios/cca/api/v3/component/ServerTickingComponent.java) (not client) ticking. Components get ticked right after the chunk they are attached to.
+
 ### `EmptyChunk` guarantees
 Empty chunks never expose any components, no matter what was originally attached to them. As such, when chunk components are queried on the client, one should make sure the chunk is loaded, or use `ComponentType#maybeGet` to retrieve a component.
 
