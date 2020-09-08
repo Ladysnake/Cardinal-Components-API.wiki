@@ -12,6 +12,9 @@ Instead of a specific item identifier, you can also register a component factory
 ### Synchronization
 Item components are automatically and systematically synchronized whenever their stack is. The `AutoSyncedComponent` interface has *no effect* when the component is attached to a stack.
 
+### Ticking
+Item components **do not support ticking**. If you want the stack to change over time, you should store the time it was created/last updated and compute the age when needed.
+
 ### Equality
 Stack equality methods `areTagsEqual` and `isEqualIgnoreDamage` are modified to check component equality. If you have issues when attaching components to item stacks, it usually means you forgot to implement a meaningful `equals` check on your component.
 
