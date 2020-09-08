@@ -7,6 +7,9 @@ World components are registered by a [`WorldComponentInitializer`](https://githu
 ### Synchronization
 World components can be automatically synchronized from the server to the client by implementing [`WorldSyncedComponent`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-world/src/main/java/nerdhub/cardinal/components/api/util/sync/WorldSyncedComponent.java) (legacy), or [`AutoSyncedComponent`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-base/src/main/java/dev/onyxstudios/cca/api/v3/component/AutoSyncedComponent.java) (V3) - more information is available on [the component synchronization page](Synchronizing-components).
 
+### Ticking
+World components support both [server](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-base/src/main/java/dev/onyxstudios/cca/api/v3/component/ServerTickingComponent.java) and [client](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-base/src/main/java/dev/onyxstudios/cca/api/v3/component/ClientTickingComponent.java) ticking. Components get ticked right after everything else in `World#tick`.
+
 ## Vanilla Alternative: `PersistentState`
 ```diff
 + No dependency required
