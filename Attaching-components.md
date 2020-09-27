@@ -46,3 +46,6 @@ The component registrar should then be added as an [entrypoint](https://fabricmc
     }
 }
 ```
+
+### Component ordering
+Components are added to a provider in the order they were registered. This ordering is reflected in (de)serialization, synchronization, and ticking. Currently, **components are initialized all at once**, which means a component cannot reference another component in its constructor (unless the latter is attached to another provider).
