@@ -1,4 +1,4 @@
-Welcome to the Cardinal-Components-API wiki!
+![Banner](https://raw.githubusercontent.com/OnyxStudios/Cardinal-Components-API/master/banner.svg)
 
 ## Description
 
