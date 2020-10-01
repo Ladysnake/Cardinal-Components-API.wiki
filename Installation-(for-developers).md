@@ -5,9 +5,9 @@ Unless specified otherwise, the following block must be added to your `build.gra
 ```gradle
 dependencies {
     // Replace modImplementation with modApi if you expose components in your own API
-    modImplementation "io.github.onyxstudios:Cardinal-Components-API:<MODULE>:<VERSION>"
+    modImplementation "io.github.onyxstudios.Cardinal-Components-API:<MODULE>:<VERSION>"
     // Includes Cardinal Components API as a Jar-in-Jar dependency (optional but recommended)
-    include "io.github.onyxstudios:Cardinal-Components-API:<MODULE>:<VERSION>"
+    include "io.github.onyxstudios.Cardinal-Components-API:<MODULE>:<VERSION>"
 }
 ```
 
