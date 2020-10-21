@@ -41,7 +41,7 @@ BikeshedComponents.FLUID.sync(provider);
 Often, only a subset of the full data needs to be synchronized. To avoid unnecessarily bloated packets, you should override the `writeSyncPacket` and `applySyncPacket` methods:
 ```java
     @Override
-    public void writeToPacket(PacketByteBuf buf, ServerPlayerEntity player) {
+    public void writeSyncPacket(PacketByteBuf buf, ServerPlayerEntity player) {
         buf.writeVarInt(this.value); // only synchronize the information you need!
     }
 
@@ -75,7 +75,7 @@ public class SyncedIntComponent implements IntComponent, AutoSyncedComponent {
     public void increment() {
         this.value++;
         // Pass a custom packet writer to sync
-        MyComponents.MAGIK.sync(this.provider, (buf, p) -> writeToPacket(buf, player, false));
+        MyComponents.MAGIK.sync(this.provider, (buf, p) -> writeSyncPacket(buf, player, false));
     }
 
     @Override
