@@ -22,7 +22,7 @@ To interact with those, you need to obtain a [`ComponentKey`](https://github.com
 
 Since 2.4, components are declared and attached statically. These components will have runtime-generated dedicated fields in the relevant component containers, guaranteeing a `ComponentKey#get` performance comparable to direct field access.
 
-Static registration requires first **declaring your component type id** in your `fabric.mod.json`'s `custom` properties:
+To register a component, you must first **declare your component type id** in your `fabric.mod.json`'s `custom` properties:
 ```json
 {
     "schemaVersion": 1,
@@ -35,7 +35,7 @@ Static registration requires first **declaring your component type id** in your 
     }
 }
 ```
-*It is safe to declare a static component type that belongs to another mod in this array. It is also safe to declare an id that may not be registered at runtime.*
+*It is safe to declare a component type that belongs to another mod in this array. It is also safe to declare an id that may not be registered at runtime.*
 
 Then, to retrieve the [`ComponentKey`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-base/src/main/java/dev/onyxstudios/cca/api/v3/component/ComponentKey.java) :
 ```java
@@ -53,4 +53,41 @@ public static final Lazy<@Nullable ComponentKey<?>> BLUE =
         new Lazy<>(() -> ComponentRegistry.get(new Identifier("theirmod:blue")));
 ```
 
-**Next page:** [Attaching components](Attaching-components)
+## 3) Attaching your component
+Components use component factories that will be used to initialize generated `ComponentContainer` fields.
+
+Those factories are registered through dedicated entrypoints, which are typically implemented as follows:
+```java
+public final class MyComponents implements XComponentInitializer[, YComponentInitializer...] {
+    public static final ComponentKey<IntComponent> MAGIK = ...;
+
+    @Override
+    public void registerXComponentFactories(XComponentFactoryRegistry registry) {
+        registry.register(MAGIK, XIntComponent::new);
+    }
+}
+```
+Where `X` is one of the possible component providers (eg. [`EntityComponentInitializer`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-entity/src/main/java/dev/onyxstudios/cca/api/v3/entity/EntityComponentInitializer.java), [`ItemComponentInitializer`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-item/src/main/java/dev/onyxstudios/cca/api/v3/item/ItemComponentInitializer.java)).
+
+The component registrar should then be added as an [entrypoint](https://fabricmc.net/wiki/documentation:entrypoint) to the `fabric.mod.json` file, with the component module's name as a key. For example:
+```json
+{
+    "schemaVersion": 1,
+    "id": "mymod",
+
+    "entrypoints": {
+        "cardinal-components-entity": [
+            "a.b.c.MyComponents"
+        ]
+    },
+
+    "custom": {
+        "cardinal-components": [
+            "mymod:magik"
+        ]
+    }
+}
+```
+
+### Component ordering
+Components are added to a provider in the order they were registered. This ordering is reflected in (de)serialization, synchronization, and ticking. Currently, **components are initialized all at once**, which means a component cannot reference another component in its constructor (unless the latter is attached to another provider).
