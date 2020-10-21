@@ -38,15 +38,15 @@ BikeshedComponents.FLUID.sync(provider);
 ```
 
 ## Optimizing network usage
-Often, only a subset of the full data needs to be synchronized. To avoid unnecessarily bloated packets, you should override the `writeToPacket` and `readFromPacket` methods:
+Often, only a subset of the full data needs to be synchronized. To avoid unnecessarily bloated packets, you should override the `writeSyncPacket` and `applySyncPacket` methods:
 ```java
     @Override
-    public void writeToPacket(PacketByteBuf buf, ServerPlayerEntity player, int syncOp) {
+    public void writeToPacket(PacketByteBuf buf, ServerPlayerEntity player) {
         buf.writeVarInt(this.value); // only synchronize the information you need!
     }
 
     @Override
-    public void readFromPacket(PacketByteBuf buf) {
+    public void applySyncPacket(PacketByteBuf buf) {
         this.value = buf.readVarInt();
     }
 ```
@@ -54,7 +54,7 @@ Often, only a subset of the full data needs to be synchronized. To avoid unneces
 Let's say your `IntComponent` stores how many spells a player can cast. If you broadcast that information to everyone on a PvP server (without an intended way of visualizing it), not only are you sending lots of unnecessary packets, but someone with a cheat mod could get an unfair advantage. This problem can be solved by overriding the `shouldSyncWith` method:
 ```java
     @Override
-    public void shouldSyncWith(ServerPlayerEntity player, int syncOp) {
+    public void shouldSyncWith(ServerPlayerEntity player) {
         return player == this.provider; // only sync with the provider itself
     }
 ```
@@ -63,9 +63,7 @@ Let's say your `IntComponent` stores how many spells a player can cast. If you b
 
 ## Customizing synchronized data
 
-When you trigger component synchronization yourself, you may not always want the default full sync behaviour. For example, you may have a lot of data and want to sync only a subset of it, or you may want to play visual effects on the client when they receive the packet. The `syncOp` parameter gives you this additional flexibility without custom packets.
-
-You can use the `syncOp` value to carry whatever information you want. **The only rule is that a value of `0` triggers the default sync behaviour.**
+When you trigger component synchronization yourself, you may not always want the default full sync behaviour. For example, you may have a lot of data and want to sync only a subset of it, or you may want to play visual effects on the client when they receive the packet. The overloads of `ComponentKey#sync` give you this flexibility.
 
 For example, if you want to play particle effects when a counter increases:
 ```java
@@ -76,19 +74,23 @@ public class SyncedIntComponent implements IntComponent, AutoSyncedComponent {
     @Override // overrides a hypothetical method in IntComponent
     public void increment() {
         this.value++;
-        // Pass a custom value for syncOp
-        MyComponents.MAGIK.sync(this.provider, INCREASE_VALUE);
+        // Pass a custom packet writer to sync
+        MyComponents.MAGIK.sync(this.provider, (buf, p) -> writeToPacket(buf, player, false));
     }
 
     @Override
-    public void writeToPacket(PacketByteBuf buf, ServerPlayerEntity player, int syncOp) {
+    public void writeSyncPacket(PacketByteBuf buf, ServerPlayerEntity player) {
+        this.writeSyncPacket(buf, player, false);
+    }
+
+    private void writeSyncPacket(PacketByteBuf buf, ServerPlayerEntity player, boolean increaseValue) {
         buf.writeVarInt(this.value);
-        // Write different information to the packet based on syncOp
-        buf.writeBoolean(syncOp == INCREASE_VALUE);
+        // Write different information to the packet based on the extra parameters
+        buf.writeBoolean(increaseValue);
     }
 
     @Override
-    public void readFromPacket(PacketByteBuf buf) {
+    public void applySyncPacket(PacketByteBuf buf) {
         this.value = buf.readVarInt();
 
         // Only play particle effects if the synchronization was triggered by increment()
