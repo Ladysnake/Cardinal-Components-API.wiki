@@ -10,10 +10,10 @@ Registering a factory to both a class and its subclass will cause the latter fac
 Instead of a specific class, you can also register a component factory with a `Predicate<Class<? extends Entity>>`. This lets you use your own criteria like "implements a specific interface".
 
 ### Synchronization
-Entity components be automatically synchronized from the server to the client by implementing [`EntitySyncedComponent`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-entity/src/main/java/nerdhub/cardinal/components/api/util/sync/EntitySyncedComponent.java) (legacy), or [`AutoSyncedComponent`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-base/src/main/java/dev/onyxstudios/cca/api/v3/component/AutoSyncedComponent.java) (V3) - more information is available on [the component synchronization page](Synchronizing-components).
+Entity components be automatically synchronized from the server to the client by implementing [`AutoSyncedComponent`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-base/src/main/java/dev/onyxstudios/cca/api/v3/component/sync/AutoSyncedComponent.java) - more information is available on [the component synchronization page](Synchronizing-components).
 
 ### Ticking
-Entity components support both [server](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-base/src/main/java/dev/onyxstudios/cca/api/v3/component/ServerTickingComponent.java) and [client](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-base/src/main/java/dev/onyxstudios/cca/api/v3/component/ClientTickingComponent.java) ticking. Components get ticked right after the entity they are attached to, provided the latter gets ticked through `(Server/Client)World#tickEntity`.
+Entity components support both [server](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-base/src/main/java/dev/onyxstudios/cca/api/v3/component/tick/ServerTickingComponent.java) and [client](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-base/src/main/java/dev/onyxstudios/cca/api/v3/component/tick/ClientTickingComponent.java) ticking. Components get ticked right after the entity they are attached to, provided the latter gets ticked through `(Server/Client)World#tickEntity`.
 
 ### Player Respawn
 
@@ -25,7 +25,7 @@ Mods can choose when and how components are copied when the player respawns. The
 
 If you want more control, you can pass your own `RespawnCopyStrategy`. This is useful if you want partial losses, like losing just a few levels on death. Alternatively, you can implement [`PlayerComponent`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-entity/src/main/java/dev/onyxstudios/cca/api/v3/entity/PlayerComponent.java) on your component and not set a respawn strategy (a set `RespawnCopyStrategy` will take precedence). Your component's `shouldCopyForRespawn` and `copyForRespawn` methods will then be called instead when performing the copy.
 
-Setting a `RespawnCopyStrategy` is done in [`EntityComponents`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-entity/src/main/java/nerdhub/cardinal/components/api/util/EntityComponents.java) (legacy) or during registration to an [`EntityComponentFactoryRegistry`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-entity/src/main/java/dev/onyxstudios/cca/api/v3/entity/EntityComponentFactoryRegistry.java#L77-L101).
+Setting a `RespawnCopyStrategy` is done during registration to an [`EntityComponentFactoryRegistry`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-entity/src/main/java/dev/onyxstudios/cca/api/v3/entity/EntityComponentFactoryRegistry.java#L77-L101).
 
 ## Vanilla Alternative: Mixins
 Instead of components attached to entities, one can use Mixin to implement an interface on the desired entity class and inject into its serialization methods.
