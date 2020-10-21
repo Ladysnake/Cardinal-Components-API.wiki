@@ -2,7 +2,7 @@ Storing data is all well and good, but sometimes you need clients to be aware of
 
 ## Synchronizing a Component
 
-The first step to have your component synchronized, is to implement the [`AutoSyncedComponent`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-base/src/main/java/dev/onyxstudios/cca/api/v3/component/AutoSyncedComponent.java) interface.
+The first step to have your component synchronized, is to implement the [`AutoSyncedComponent`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-base/src/main/java/dev/onyxstudios/cca/api/v3/component/sync/AutoSyncedComponent.java) interface.
 
 For example:
 ```java
