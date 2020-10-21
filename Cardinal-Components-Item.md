@@ -2,7 +2,7 @@ This module allows mods to attach components to `ItemStack` instances. Item comp
 
 ## Features
 ### Registration
-Item components are registered by an [`ItemComponentInitializer`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-item/src/main/java/dev/onyxstudios/cca/api/v3/item/ItemComponentInitializer.java), exposed as `cardinal-components-item` in the mod json (more information on the [component registration page](https://github.com/OnyxStudios/Cardinal-Components-API/wiki/Attaching-components#static-registration)).
+Item components are registered by an [`ItemComponentInitializer`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-item/src/main/java/dev/onyxstudios/cca/api/v3/item/ItemComponentInitializer.java), exposed as `cardinal-components-item` in the mod json (more information on the [component registration page](https://github.com/OnyxStudios/Cardinal-Components-API/wiki/Registering-and-using-a-component#3-attaching-your-component)).
 
 Component factories can be registered to all stacks of a given `Item`, using its identifier. You can also register a component factory with a `Predicate<Item>`, which lets you use your own criteria like "implements a specific interface" or "cannot be stacked" (or even to all items, although this is discouraged for performance reasons).
 Registering a factory using both a predicate and an item ID will cause the latter factory to override the former, letting you eg. use a different implementation for your tools than for other.
