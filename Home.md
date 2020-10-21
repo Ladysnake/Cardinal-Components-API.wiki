@@ -20,7 +20,6 @@ This section contains instructions for getting Cardinal Components API running i
 This section contains explanations and examples for the library's basic concepts.
 
 - [Registering and using a component](Registering-and-using-a-component)
-- [Attaching components](Attaching-components)
 - [Synchronizing components](Synchronizing-components)
 
 ### Modules
