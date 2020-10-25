@@ -9,6 +9,9 @@
 - [Registering and using a component](Registering-and-using-a-component)
 - [Synchronizing components](Synchronizing-components)
 
+## Advanced
+- [Making custom component providers](Making-custom-component-providers)
+
 ## Modules
 
 ### Generic Modules
