@@ -1,11 +1,13 @@
 This module allows mods to attach components to `ItemStack` instances. Item components are automatically saved and synchronized with the stack they are attached to, and are copied whenever the stack's NBT is copied (notably in some recipes). They are also factored in the results of all `ItemStack` equality methods that consider NBT - **for this reason, component implementations that get attached to item stacks must define a meaningful `equals` method!**
 
+*In development environments, CCA checks that your itemstack components do redefine `equals`. If you want to disable this behaviour, add `-Dcca.debug.noverifyequals=true` to your VM options/run arguments.*
+
 ## Features
 ### Registration
 Item components are registered by an [`ItemComponentInitializer`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-item/src/main/java/dev/onyxstudios/cca/api/v3/item/ItemComponentInitializer.java), exposed as `cardinal-components-item` in the mod json (more information on the [component registration page](https://github.com/OnyxStudios/Cardinal-Components-API/wiki/Registering-and-using-a-component#3-attaching-your-component)).
 
 Component factories can be registered to all stacks of a given `Item`, using its identifier. You can also register a component factory with a `Predicate<Item>`, which lets you use your own criteria like "implements a specific interface" or "cannot be stacked" (or even to all items, although this is discouraged for performance reasons).
-Registering a factory using both a predicate and an item ID will cause the latter factory to override the former, letting you eg. use a different implementation for your tools than for other.
+Registering a factory using both a predicate and an item ID will cause the latter factory to override the former, letting you eg. use a different implementation for your tools than for others'.
 
 **If you attach a component to a significant amount of stacks, you really need to minimize your component's impact!** This can be done by not writing default values in `writeToNbt` (speeds up serialization and avoids save file bloat), and by implementing `CopyableComponent` (speeds up stack copies).
 
