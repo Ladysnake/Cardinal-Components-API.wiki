@@ -69,14 +69,14 @@ public final class MyComponents implements XComponentInitializer[, YComponentIni
 ```
 Where `X` is one of the possible component providers (eg. [`EntityComponentInitializer`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-entity/src/main/java/dev/onyxstudios/cca/api/v3/entity/EntityComponentInitializer.java), [`ItemComponentInitializer`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-item/src/main/java/dev/onyxstudios/cca/api/v3/item/ItemComponentInitializer.java)).
 
-The component registrar should then be added as an [entrypoint](https://fabricmc.net/wiki/documentation:entrypoint) to the `fabric.mod.json` file, with the component module's name as a key. For example:
+The component registrar should then be added as an [entrypoint](https://fabricmc.net/wiki/documentation:entrypoint) to the `fabric.mod.json` file:
 ```json
 {
     "schemaVersion": 1,
     "id": "mymod",
 
     "entrypoints": {
-        "cardinal-components-entity": [
+        "cardinal-components": [
             "a.b.c.MyComponents"
         ]
     },
@@ -88,6 +88,19 @@ The component registrar should then be added as an [entrypoint](https://fabricmc
     }
 }
 ```
+
+Instead of the universal entrypoint, you can also use the component module's name as a key, for example:
+```json
+    "entrypoints": {
+        "cardinal-components-entity": [
+            "a.b.c.MyComponents"
+        ],
+        "cardinal-components-world": [
+            "a.b.c.MyComponents::registerWorldComponents"
+        ]
+    },
+```
+Note that this is the only way to use method references as registration entrypoints.
 
 ### Component ordering
 Components are added to a provider in the order they were registered. This ordering is reflected in (de)serialization, synchronization, and ticking. Currently, **components are initialized all at once**, which means a component cannot reference another component in its constructor (unless the latter is attached to another provider).
