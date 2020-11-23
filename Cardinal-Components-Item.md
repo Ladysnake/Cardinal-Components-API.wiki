@@ -27,6 +27,7 @@ Empty item stacks never expose any components, no matter what was originally att
 ```diff
 + No dependency
 + No setup required, readily available on every stack
++ No overhead whatsoever until the data is actually added
 = Automatically synchronized
 - Requires a mixin to add data to every created stack
 - Must be (de)serialized for every use (can be slow)
