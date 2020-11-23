@@ -14,6 +14,6 @@ World components support both [server](https://github.com/OnyxStudios/Cardinal-C
 ```diff
 + No dependency required
 + Slightly easier to setup (no registration)
-- Only exists on `ServerWorld` - cannot be synchronized, requires casting to use
-- Must extend the `PersistentState` abstract class
+- Only exists on ServerWorld - cannot be synchronized, requires casting to use
+- Must extend the PersistentState abstract class
 ```
