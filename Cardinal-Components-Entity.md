@@ -32,10 +32,9 @@ Instead of components attached to entities, one can use Mixin to implement an in
 
 ```diff
 + No dependency required
-- Requires at least as much setup as components
-- Less maintainable
+- More setup, less maintainable
 - Needs more mixins to handle player respawns
-- Needs a lot more mixins to handle synchronization
+- Needs more mixins to handle synchronization
 ```
 
 ## Examples
