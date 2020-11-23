@@ -22,3 +22,4 @@ Instead of components attached to chunks, one can use a `PersistentState` storin
 - Requires some boilerplate
 - Only exists on ServerWorld - cannot be synchronized, requires casting to use, not available from other chunk views
 ```
+To solve the latter 2 issues while keeping control over the data structure, one can also replace the `PersistentState` with a [`World` component](https://github.com/OnyxStudios/Cardinal-Components-API/wiki/Cardinal-Components-World).
