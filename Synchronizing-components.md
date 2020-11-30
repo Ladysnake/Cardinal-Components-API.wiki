@@ -75,7 +75,7 @@ public class SyncedIntComponent implements IntComponent, AutoSyncedComponent {
     public void increment() {
         this.value++;
         // Pass a custom packet writer to sync
-        MyComponents.MAGIK.sync(this.provider, (buf, p) -> writeSyncPacket(buf, player, false));
+        MyComponents.MAGIK.sync(this.provider, (buf, p) -> writeSyncPacket(buf, player, true));
     }
 
     @Override
