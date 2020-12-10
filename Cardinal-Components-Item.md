@@ -2,6 +2,24 @@ This module allows mods to attach components to `ItemStack` instances. Item comp
 
 *In development environments, CCA checks that your itemstack components do redefine `equals`. If you want to disable this behaviour, add `-Dcca.debug.noverifyequals=true` to your VM options/run arguments.*
 
+## Note: component initialization
+
+For performance reasons, item stacks initialize their components *lazily*, only the first time they are queried. Because of this, components may get displayed clientside *before they get initialized serverside*. For this reason, **ItemStack component initialization must be pure and constant**, ie. the initial value of each field must not be random or based on volatile data like stack count or NBT. Failing that can lead to desynchronization, causing clientside item stacks to hold "ghost data" - data that does not match the server's expectations.
+
+```java
+public MyItemStackComponent(ItemStack stack) {
+    // Bad:
+    this.bad0 = Math.random(); // DO NOT DO THIS, DESYNC WILL HAPPEN
+    this.bad1 = stack.getCount(); // ALSO BAD, the stack's count may change before the component gets initialized on the server
+    // Good:
+    this.x = 3;  // Constant value
+    this.y = Registry.ITEM.getId(stack.getItem); // cannot change
+}
+
+public void init() {
+    this.r = Math.random(); // This is fine as long as init() is called outside of the constructor
+}
+```
 ## Features
 ### Registration
 Item components are registered by an [`ItemComponentInitializer`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-item/src/main/java/dev/onyxstudios/cca/api/v3/item/ItemComponentInitializer.java), exposed as `cardinal-components-item` in the mod json (more information on the [component registration page](https://github.com/OnyxStudios/Cardinal-Components-API/wiki/Registering-and-using-a-component#3-attaching-your-component)).
