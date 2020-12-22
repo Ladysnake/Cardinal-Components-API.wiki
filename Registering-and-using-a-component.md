@@ -1,28 +1,17 @@
-## 1) Implementing your component
-To get started, you only need a class implementing the [`Component`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-base/src/main/java/dev/onyxstudios/cca/api/v3/component/Component.java) interface. It is good practice to make an interface for your component separate from the implementation, so that internals get properly encapsulated and so that the component itself can be used as an API by other mods.
+Once you are done [writing your own implementation of the `Component` interface](Implementing-the-Component-interface), you still need to register it for it to function. This is done in two steps : the registration of the component itself, and the registration of one or more factories to attach it to the desired objects.
 
-Example:
-```java
-public interface IntComponent extends Component {
-    int getValue();
-}
+## 1) Registering your component
 
-class RandomIntComponent implements IntComponent {
-    private int value = (int) (Math.random() * 20);
-    @Override public int getValue() { return this.value; }
-    @Override public void readFromNbt(CompoundTag tag) { this.value = tag.getInt("value"); }
-    @Override public void writeToNbt(CompoundTag tag) { tag.putInt("value", this.value); }
-}
-```
-A `Component` implementation can also implement some extended interfaces to help with tasks such as server-client synchronization or data transfers. More information on those interfaces is available in the javadoc and in the documentation for each module.
-
-## 2) Registering your component
 Components are provided by various objects through the `ComponentProvider` interface. 
 To interact with those, you need to obtain a [`ComponentKey`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-base/src/main/java/dev/onyxstudios/cca/api/v3/component/ComponentKey.java) instance - a unique key made up of an identifier and of the component's type information. Such an instance can be retrieved in a few ways, all using the [`ComponentRegistry`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-base/src/main/java/dev/onyxstudios/cca/api/v3/component/ComponentRegistry.java). Note that the same `Component` implementation can be reused between several `ComponentKey`s.
 
-Since 2.4, components are declared and attached statically. These components will have runtime-generated dedicated fields in the relevant component containers, guaranteeing a `ComponentKey#get` performance comparable to direct field access.
+### Mod Metadata
 
-To register a component, you must first **declare your component type id** in your `fabric.mod.json`'s `custom` properties:
+Since version 2.4 of Cardinal Components API, components are declared and attached statically. Component containers will hold those components in runtime-generated dedicated fields, guaranteeing a `ComponentKey#get` performance comparable to direct field access (that's fast). This however means that all component types must be known before the first `ComponentKey` is created.
+
+To register a component, you must first **declare your component's identifier** in your `fabric.mod.json`'s `custom` properties. This is done by adding the identifier to an array of strings with the key `"cardinal-components"`. For more information on the structure of the `fabric.mod.json` file, refer to the [fabric wiki](https://fabricmc.net/wiki/documentation:fabric_mod_json).
+
+For example, if your mod uses a component with the id `"mymod:magik"`, your `fabric.mod.json` should contain the following custom field (in addition to everything else that is already there) :
 ```json
 {
     "schemaVersion": 1,
@@ -37,24 +26,31 @@ To register a component, you must first **declare your component type id** in yo
 ```
 *It is safe to declare a component type that belongs to another mod in this array. It is also safe to declare an id that may not be registered at runtime.*
 
-Then, to retrieve the [`ComponentKey`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-base/src/main/java/dev/onyxstudios/cca/api/v3/component/ComponentKey.java) :
+### ComponentKey
+
+Then, to retrieve the [`ComponentKey`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-base/src/main/java/dev/onyxstudios/cca/api/v3/component/ComponentKey.java), you need to call [`ComponentRegistry.getOrCreate(Identifier, Class)`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-base/src/main/java/dev/onyxstudios/cca/api/v3/component/ComponentRegistry.java#L44-L76). The first argument is the identifier you put in your `fabric.mod.json`. The second argument should be the component class you wish to use. This class should be the superclass or superinterface of all implementations you may use with the resulting key (eg. `MyComponent`, not `MyComponentImpl`).
+
+For example, if you created an `IntComponent` class like in the [Implementing the Component interface](Implementing-the-Component-interface) page, you would retrieve the corresponding key as such :
+
 ```java
 // retrieving a type for my component or for a required dependency's
 public static final ComponentKey<IntComponent> MAGIK = 
         ComponentRegistry.getOrCreate(new Identifier("mymod", "magik"), IntComponent.class);
 ```
 
-### Retrieval of an already registered type
-If your mod uses *another mod's* component, you may not want to (or may not be able to) register it yourself - in which case you can use the `get` method (note that it returns `null` if the component was not registered).
+### Retrieval of an existing key
 
+If your mod uses *another mod's* component, you may not want to (or may not be able to) register it yourself - in which case you can use the `get` method (note that it returns `null` if the component was not registered). If you retrieve a component through this method, you do not have to declare it in your `fabric.mod.json` metadata.
+
+The following example demonstrates retrieving a component that another mod registers with the identifier `theirmod:blue` :
 ```java
 // retrieving a component type registered by an optional dependency
 public static final Lazy<@Nullable ComponentKey<?>> BLUE = 
         new Lazy<>(() -> ComponentRegistry.get(new Identifier("theirmod:blue")));
 ```
 
-## 3) Attaching your component
-Components use component factories that will be used to initialize generated `ComponentContainer` fields.
+## 2) Attaching your component
+Component containers use component factories to initialize their generated component fields.
 
 Those factories are registered through dedicated entrypoints, which are typically implemented as follows:
 ```java
