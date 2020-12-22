@@ -29,6 +29,152 @@ public class ItemIntComponent extends ItemComponent implements IntComponent {
 }
 ```
 
+### Data Initialization
+
+If your component has specific default values, you should set them lazily. This lets you not use any memory until you actually start using your component.
+
+For example:
+```java
+    @Override
+    public int getValue() {
+        if (!this.hasTag("value", NbtType.INT)) this.putInt("value", 10);
+        return this.getInt("value");
+    }
+
+    @Override
+    public void increment() {
+        this.putInt("value", this.getValue() + 1); // performs initialization through getValue()
+    }
+```
+
+### Caching (Advanced)
+If you perform a lot of read operations, and especially if your data is costly to deserialize, you may want to cache your component's data. You can invalidate your caches in the `onTagInvalidated` method from `ItemTagInvalidationListener` (implemented by `ItemComponent`).
+
+For example:
+```java
+    private static final int DEFAULT_VALUE = 10;
+
+    private boolean initialized;
+    private int cachedValue;
+
+    @Override
+    public int getValue() {
+        if (!this.initialized) {
+             if (!this.hasKey("value", NbtType.INT)) this.putInt("value", DEFAULT_VALUE);
+             this.cachedValue = this.getInt("value");
+             this.initialized = true;
+        }
+        return this.cachedValue;
+    }
+
+    @Override
+    public void increment() {
+        this.putInt("value", this.getValue() + 1); // performs initialization through getValue()
+    }
+
+    @Override
+    public onTagInvalidated() {
+       super.onTagInvalidated(); // Must call super!
+       this.initialized = false;
+    }
+```
+
+#### Live Structures (Very Advanced)
+If you need your component to use live objects for speed or API reasons, you can create dedicated classes binding live data to your stack's NBT.
+
+The following example demonstrates an item component that associates identifiers with mutable color objects. Note that this could be more easily implemented through individual methods like `getRed(Identifier)`/`setRed(Identifier, byte)`, but it may be slightly slower or more complex for API users.
+
+```java
+public class ItemColorComponent {
+    private @Nullable Map<Identifier, MutableColor> colors;
+
+    public MutableColor getColor(Identifier identifier) {
+        if (this.colors == null) { // Lazy initialization
+            this.colors = new HashMap<>();
+
+            // Load existing data from the stack's NBT
+            CompoundTag colorsNbt = this.getCompound("colors");
+            for (String id : colorsNbt.getKeys()) {
+                if (colorsNbt.contains(id, NbtType.COMPOUND)) {
+                    this.colors.put(Identifier.tryParse(id), new MutableColor(colorsNbt.getCompound(id)));
+                } else {
+                    colorsNbt.remove(id); // clear corrupted data
+                    this.putCompound("colors", colorsNbt); // will clean up the stack's NBT if empty
+                }
+            }
+        }
+        if (this.colors.containsKey(identifier)) {
+            // Return existing color
+            return this.colors.get(identifier);
+        }
+        if (!this.colors.containsKey(identifier)) {
+            // Create a new color and bind it to the stack's NBT
+            CompoundTag tag = this.getCompound("colors");
+            MutableColor color = new MutableColor(new CompoundTag());
+            this.colors.put(identifier, color.tag);
+            tag.put(identifier.toString(), color.tag);
+            this.putCompound("colors", tag); // the tag returned by getCompound may just have been created
+            return color;
+        }
+    }
+
+    public void removeColor(Identifier identifier) {
+        if (this.colors != null && this.colors.remove(identifier) != null) {
+            CompoundTag tag = this.getCompound("colors");
+            tag.remove(identifier.toString());
+            this.putCompound("colors", tag); // will clean up the stack's NBT if tag is empty
+        }
+    }
+
+    @Override
+    public onTagInvalidated() {
+       super.onTagInvalidated(); // Must call super!
+       this.colors = null;
+    }
+
+    public static class MutableColor {
+        private final CompoundTag tag;
+        private byte red, green, blue;
+
+        Color(CompoundTag tag) {
+            this.tag = tag;
+            this.red = tag.getByte("red");
+            this.green = tag.getByte("green");
+            this.blue = tag.getByte("blue");
+        }
+
+        public int getRed() {
+            return this.red;
+        }
+
+        public void setRed(int red) {
+            this.red = red;
+            this.tag.putByte("red", red);
+        }
+        // etc.
+    }
+}
+```
+
+### A note on component initialization
+
+For performance reasons, item stacks initialize their components lazily, only the first time they are queried. Because of this, components may get displayed clientside before they get initialized serverside. For this reason, ItemStack component initialization must be pure and constant, ie. the initial value of each field must not be random or based on volatile data like stack count or NBT. Failing that can lead to desynchronization, causing clientside item stacks to hold "ghost data" - data that does not match the server's expectations.
+
+```java
+private void tryInit() { // Lazy init method
+    // Bad:
+    this.putDouble("bad0", Math.random()); // DO NOT DO THIS, DESYNC WILL HAPPEN
+    this.putInt(stack.getCount()); // ALSO BAD, the stack's count may change before the component gets initialized on the server
+    // Good:
+    this.putInt("x", 3);  // Constant value
+    this.putString("y", Registry.ITEM.getId(stack.getItem).toString()); // cannot change
+}
+
+public void init() { // explicit init method
+    this.putDouble("r", Math.random()); // This is fine as long as init() is called only on the server
+}
+```
+
 ## Hard Item Components
 
 "Hard" item components serialize their data separately. They are more prone to mod incompatibilities and suffer from various quirks that transient item components do not have.
