@@ -6,6 +6,7 @@
 - [Installation (for users)](Installation-(for-users))
 
 ## Basics
+- [Implementing the `Component` interface](Implementing-the-Component-interface)
 - [Registering and using a component](Registering-and-using-a-component)
 - [Synchronizing components](Synchronizing-components)
 
