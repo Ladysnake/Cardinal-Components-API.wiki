@@ -28,7 +28,7 @@ public interface IntComponent extends Component {
 }
 
 class RandomIntComponent implements IntComponent {
-    private int value = 0;
+    private int value = (int) (Math.random() * 50); // random initial value because why not
     @Override public int getValue() { return this.value; }
     @Override public void increment() { this.value++; }
     @Override public void readFromNbt(CompoundTag tag) { this.value = tag.getInt("value"); }
