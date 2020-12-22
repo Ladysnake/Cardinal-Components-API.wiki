@@ -100,3 +100,20 @@ Note that this is the only way to use method references as registration entrypoi
 
 ### Component ordering
 Components are added to a provider in the order they were registered. This ordering is reflected in (de)serialization, synchronization, and ticking. Currently, **components are initialized all at once**, which means a component cannot reference another component in its constructor (unless the latter is attached to another provider).
+
+## 3) Using your component
+
+Once the component is getting attached to at least one provider, you can access it with the `ComponentKey` you obtained earlier. To do this, simply pass an object of the right type to [`ComponentKey#get`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-base/src/main/java/dev/onyxstudios/cca/api/v3/component/ComponentKey.java#L78-L87) or one of its variants ([`ComponentKey#maybeGet`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-base/src/main/java/dev/onyxstudios/cca/api/v3/component/ComponentKey.java#L89-L97) and [`ComponentKey#getNullable`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-base/src/main/java/dev/onyxstudios/cca/api/v3/component/ComponentKey.java#L66-L76)).
+
+The following example demonstrates getting an `IntComponent` - as written in the [Implementing the Component interface](Implementing-the-Component-interface) page - that was attached to instances of the `Entity` class using the [`cardinal-components-entity`](Cardinal-Components-Entity) module.
+```java
+public static final ComponentKey<IntComponent> MAGIK = ...; // See the "Registering your component" section
+
+public static void useMagik(Entity provider) { // anything will work, as long as a module allows it!
+    // Retrieve a provided component
+    int magik = MAGIK.get(provider).getValue();
+    // Or, if the object is not guaranteed to provide that component:
+    int magik = MAGIK.maybeGet(provider).map(IntComponent::getValue).orElse(0);
+    // ...
+}
+```
