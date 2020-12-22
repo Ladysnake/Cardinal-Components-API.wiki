@@ -23,7 +23,7 @@ In most cases, Item components should store their data in their stack's NBT. Sin
 The following example demonstrates re-implementing the `IntComponent` interface as defined in [Implementing the Component interface](Implementing-the-Component-interface) as an `ItemComponent`.
 
 ```java
-class ItemIntComponent extends ItemComponent implements IntComponent {
+public class ItemIntComponent extends ItemComponent implements IntComponent {
     @Override public int getValue() { return this.getInt("value"); }
     @Override public void increment() { this.putInt("value", this.getValue() + 1); }
 }
