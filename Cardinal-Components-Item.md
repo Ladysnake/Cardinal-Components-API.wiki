@@ -2,7 +2,7 @@ This module allows mods to attach components to `ItemStack` instances.
 
 ## Features
 ### Registration
-Item components are registered by an [`ItemComponentInitializer`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-item/src/main/java/dev/onyxstudios/cca/api/v3/item/ItemComponentInitializer.java), exposed as `cardinal-components-item` in the mod json (more information on the [component registration page](https://github.com/OnyxStudios/Cardinal-Components-API/wiki/Registering-and-using-a-component#3-attaching-your-component)).
+Item components are registered by an [`ItemComponentInitializer`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-item/src/main/java/dev/onyxstudios/cca/api/v3/item/ItemComponentInitializer.java), exposed as `cardinal-components-item` in the mod json (more information on the [component registration page](https://github.com/OnyxStudios/Cardinal-Components-API/wiki/Registering-and-using-a-component#2-attaching-your-component)).
 
 Component factories can be registered to all stacks of a given `Item`, using its identifier. You can also register a component factory with a `Predicate<Item>`, which lets you use your own criteria like "implements a specific interface" or "cannot be stacked" (or even to all items, although this is discouraged for performance reasons).
 Registering a factory using both a predicate and an item ID will cause the latter factory to override the former, letting you eg. use a different implementation for your tools than for others'.
@@ -27,6 +27,19 @@ public class ItemIntComponent extends ItemComponent implements IntComponent {
     @Override public int getValue() { return this.getInt("value"); }
     @Override public void increment() { this.putInt("value", this.getValue() + 1); }
 }
+```
+
+Item components are registered through one of the `ItemComponentFactoryRegistry#register` overloads.
+
+For example, assuming the existence of a `ComponentKey<IntComponent> MAGIK` constant as defined in [Registering and using a component](Registering-and-using-a-component):
+```java
+    @Override
+    public void registerItemComponentFactories(ItemComponentFactoryRegistry registry) {
+        // Attach an ItemIntComponent to all armor items
+        registry.register(item -> item instanceof ArmorItem, MAGIK, ItemIntComponent::new);
+        // Attach an ItemIntComponent to leather chestplates specifically
+        registry.register(Items.LEATHER_CHESTPLATE, MAGIK, ItemIntComponent::new);
+    }
 ```
 
 ### Data Initialization
