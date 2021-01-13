@@ -58,7 +58,7 @@ Often, only a subset of the full data needs to be synchronized. To avoid unneces
 Let's say your `IntComponent` stores how many spells a player can cast. If you broadcast that information to everyone on a PvP server (without an intended way of visualizing it), not only are you sending lots of unnecessary packets, but someone with a cheat mod could get an unfair advantage. This problem can be solved by overriding the `shouldSyncWith` method:
 ```java
     @Override
-    public void shouldSyncWith(ServerPlayerEntity player) {
+    public boolean shouldSyncWith(ServerPlayerEntity player) {
         return player == this.provider; // only sync with the provider itself
     }
 ```
