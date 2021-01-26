@@ -18,7 +18,7 @@ Empty item stacks never expose any components, no matter what was originally att
 
 ## Transient Item Components
 
-In most cases, Item components should store their data in their stack's NBT. Since version 2.7.10 of Cardinal Components API, this is facilitated with the [`ItemComponent`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-item/src/main/java/dev/onyxstudios/cca/api/v3/item/ItemComponent.java) interface.
+In most cases, Item components should store their data in their stack's NBT. Since version 2.7.10 of Cardinal Components API, this is facilitated with the [`ItemComponent`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-item/src/main/java/dev/onyxstudios/cca/api/v3/item/ItemComponent.java) abstract class.
 
 The following example demonstrates re-implementing the `IntComponent` interface as defined in [Implementing the Component interface](Implementing-the-Component-interface) as an `ItemComponent`.
 
