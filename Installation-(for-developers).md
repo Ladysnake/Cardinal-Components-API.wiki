@@ -11,9 +11,22 @@ dependencies {
 }
 ```
 
-## Ladysnake bintray
+## Ladysnake artifactory
 
-The current recommended way of getting the latest releases of Cardinal Components is to use the bintray maven repository :
+The current recommended way of getting the latest releases of Cardinal Components is to use the artifactory maven repository :
+
+```gradle
+repositories {
+    maven {
+        name = "Ladysnake Mods"
+        url = 'https://ladysnake.jfrog.io/artifactory/mods'
+    }
+}
+```
+
+This maven repository contains binaries for every version since 3.0.0-21w06a. It may eventually be replaced with the OnyxStudios maven if/when upload to the latter gets fixed.
+
+## Ladysnake bintray
 
 ```gradle
 repositories {
@@ -24,7 +37,7 @@ repositories {
 }
 ```
 
-This maven repository contains binaries for every version since 2.3.5 (MC 1.15). It may eventually be replaced with the OnyxStudios maven if/when upload to the latter gets fixed.
+This maven repository contains binaries for every version between 2.3.5 (MC 1.15) and 2.7.11 (MC 1.16). Due to bintray shutting down, it will soon be unavailable.
 
 ## Jitpack
 
