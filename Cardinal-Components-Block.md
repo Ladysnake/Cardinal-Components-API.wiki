@@ -19,9 +19,10 @@ BlockEntity components also support both [server](https://github.com/OnyxStudios
 
 ### API Lookup integration
 
-Several helper methods exist in `BlockComponents` to help interact with Fabric API's API Lookup API. Most notably, `BlockComponents#exposeApi` removes some boilerplate to expose API's through components:
+Several helper methods exist in `BlockComponents` to help interact with Fabric API's API Lookup API.
 
-Let us pretend we have the `FLUID_CONTAINER` API, as defined in `BlockApiLookup`'s usage example. You could write a compound component that can store 
+Let us pretend we have the `FLUID_CONTAINER` API, as defined in [`BlockApiLookup`](https://github.com/FabricMC/fabric/blob/1.16/fabric-api-lookup-api-v1/src/main/java/net/fabricmc/fabric/api/lookup/v1/block/BlockApiLookup.java)'s usage example.
+One could write a compound component that can be attached to any `BlockEntity` and give access to a different tank for each face of the block:
  
 ```java
  public interface FluidContainerCompound extends Component {
@@ -29,8 +30,11 @@ Let us pretend we have the `FLUID_CONTAINER` API, as defined in `BlockApiLookup`
 
       FluidContainer get(Direction side);
  }
- 
- 
+```
+
+This component could be then used to expose the `FLUID_CONTAINER` API on any block, with a single call to `BlockComponents#exposeApi`:
+
+```java 
  @Override
  public void onInitialize() {
      BlockComponents.exposeApi(
