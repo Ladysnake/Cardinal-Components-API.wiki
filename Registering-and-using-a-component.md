@@ -99,7 +99,7 @@ Instead of the universal entrypoint, you can also use the component module's nam
 Note that this is the only way to use method references as registration entrypoints.
 
 ### Component ordering
-Components are added to a provider in the order they were registered. This ordering is reflected in (de)serialization, synchronization, and ticking. Currently, **components are initialized all at once**, which means a component cannot reference another component in its constructor (unless the latter is attached to another provider).
+Components are added to a provider in the order they were registered. Some modules (currently `cardinal-components-entity` and `cardinal-components-block`) also support explicit ordering through `Registration#after(ComponentKey)`. This ordering is reflected in (de)serialization, synchronization, and ticking. Currently, **components are initialized all at once**, which means a component cannot reference another component in its constructor (unless the latter is attached to another provider).
 
 ## 3) Using your component
 
