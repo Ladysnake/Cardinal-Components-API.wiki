@@ -119,3 +119,5 @@ public static void useMagik(Entity provider) { // anything will work, as long as
     // ...
 }
 ```
+
+*Note: if you are using Loom 0.11+ and CCA 4.1+, you can see which objects implement `ComponentProvider`. Otherwise, you can assume objects implement it behind the scenes as long as you have a corresponding module (eg. if you have the `cardinal-components-world` module, any `World` object can be passed to `ComponentKey#get`)*
