@@ -65,6 +65,8 @@ public final class MyComponents implements XComponentInitializer[, YComponentIni
 ```
 Where `X` is one of the possible component providers (eg. [`EntityComponentInitializer`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-entity/src/main/java/dev/onyxstudios/cca/api/v3/entity/EntityComponentInitializer.java), [`ItemComponentInitializer`](https://github.com/OnyxStudios/Cardinal-Components-API/blob/master/cardinal-components-item/src/main/java/dev/onyxstudios/cca/api/v3/item/ItemComponentInitializer.java)).
 
+*Note:`XIntComponent::new` is a [constructor reference](https://docs.oracle.com/javase/tutorial/java/javaOO/methodreferences.html). You can also write `it -> new XIntComponent()` if your constructor does not take parameters.*
+
 The component registrar should then be added as an [entrypoint](https://fabricmc.net/wiki/documentation:entrypoint) to the `fabric.mod.json` file:
 ```json
 {
