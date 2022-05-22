@@ -1,4 +1,8 @@
-This module allows mods to attach components to `ItemStack` instances. 
+## **This module's functionality has been superseded by Fabric API's [API Lookup API](https://github.com/FabricMC/fabric/blob/1.19/fabric-api-lookup-api-v1/README.md). Consider replacing uses of CCA for items with equivalent lookups.**
+
+---
+
+This module allows mods to attach components to `ItemStack` instances in the form of a wrapper around the stack's NBT.
 
 ## Features
 ### Registration
@@ -188,7 +192,9 @@ public void init() { // explicit init method
 }
 ```
 
-## Hard Item Components
+## Hard Item Components (pre-4.0.0)
+
+**This feature has been removed as of 4.0.0 (for MC 1.18). The following is documentation for the feature as it existed before the API Lookup API.**
 
 "Hard" item components serialize their data separately. They are more prone to mod incompatibilities and suffer from various quirks that transient item components do not have.
 
