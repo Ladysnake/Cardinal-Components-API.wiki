@@ -3,8 +3,8 @@
 To get started with Cardinal Components API, you only need a class implementing the `Component` interface. This interface is currently defined as such :
 ```java
 public interface Component {
-    void readFromNbt(CompoundTag tag);
-    void writeToNbt(CompoundTag tag);
+    void readFromNbt(NbtCompound tag);
+    void writeToNbt(NbtCompound tag);
 }
 ```
 The two methods to implement are for reading and writing your component's data to disk. Implementing those correctly is necessary for your data to carry over whenever the thing to which your component is attached gets unloaded.
@@ -31,8 +31,8 @@ class RandomIntComponent implements IntComponent {
     private int value = (int) (Math.random() * 50); // random initial value because why not
     @Override public int getValue() { return this.value; }
     @Override public void increment() { this.value++; }
-    @Override public void readFromNbt(CompoundTag tag) { this.value = tag.getInt("value"); }
-    @Override public void writeToNbt(CompoundTag tag) { tag.putInt("value", this.value); }
+    @Override public void readFromNbt(NbtCompound tag) { this.value = tag.getInt("value"); }
+    @Override public void writeToNbt(NbtCompound tag) { tag.putInt("value", this.value); }
 }
 ```
 
