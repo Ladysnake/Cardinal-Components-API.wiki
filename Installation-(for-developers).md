@@ -5,9 +5,9 @@ Unless specified otherwise, the following block must be added to your `build.gra
 ```gradle
 dependencies {
     // Replace modImplementation with modApi if you expose components in your own API
-    modImplementation "io.github.onyxstudios.Cardinal-Components-API:<MODULE>:<VERSION>"
+    modImplementation "dev.onyxstudios.cardinal-components-api:<MODULE>:<VERSION>"
     // Includes Cardinal Components API as a Jar-in-Jar dependency (optional but recommended)
-    include "io.github.onyxstudios.Cardinal-Components-API:<MODULE>:<VERSION>"
+    include "dev.onyxstudios.cardinal-components-api:<MODULE>:<VERSION>"
 }
 ```
 
@@ -26,19 +26,6 @@ repositories {
 
 This maven repository contains binaries for every version since 3.0.0-21w06a. It may eventually be replaced with the OnyxStudios maven if/when upload to the latter gets fixed.
 
-## Ladysnake bintray
-
-```gradle
-repositories {
-    maven {
-        name = "Ladysnake Libs"
-        url = 'https://dl.bintray.com/ladysnake/libs'
-    }
-}
-```
-
-This maven repository contains binaries for every version between 2.3.5 (MC 1.15) and 2.7.11 (MC 1.16). Due to bintray shutting down, it will soon be unavailable.
-
 ## Jitpack
 
 [Jitpack](https://jitpack.io#OnyxStudios/Cardinal-Components-API) is a simple alternative to dedicated mavens, building GitHub repositories on demand. It can be used to get any version of Cardinal Components, including snapshots of development branches. Note however that it tends to slow down your builds, and that it often times out the first time it builds an artefact (just restart the build when that happens). Further use information can be found on the website itself.
@@ -51,6 +38,19 @@ repositories {
     }
 }
 ```
+
+## Ladysnake bintray
+
+```gradle
+repositories {
+    maven {
+        name = "Ladysnake Libs"
+        url = 'https://dl.bintray.com/ladysnake/libs'
+    }
+}
+```
+
+This maven repository contained binaries for every version between 2.3.5 (MC 1.15) and 2.7.11 (MC 1.16). Due to bintray shutting down, it is now unavailable.
 
 ## OnyxStudios Maven
 
@@ -70,3 +70,9 @@ repositories {
 CurseForge is mostly a platform for distributing mods to users. Although not recommended, it can be used as a maven repository by following [the instructions on the website](https://authors.curseforge.com/knowledge-base/projects/529-api). A slightly better way to do it is using the [CurseMaven Gradle plugin](https://github.com/Wyn-Price/CurseMaven).
 
 You are however encouraged to declare [Cardinal Components API](https://www.curseforge.com/minecraft/mc-mods/cardinal-components) as an *embedded library* of your project, for documentation purposes and to make it simpler for users to report issues to the right repository.
+
+## Modrinth
+
+Modrinth is also a platform for distributing mods to users, which can also be used as a maven repository by following [the instructions on their website](https://docs.modrinth.com/docs/tutorials/maven/).
+
+Same as with Curseforge, you are encouraged to declare [Cardinal Components API](https://modrinth.com/mod/cardinal-components-api/) as an "Embedded" dependency.
