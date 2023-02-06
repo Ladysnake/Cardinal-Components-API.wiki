@@ -9,6 +9,7 @@
 - [Implementing the `Component` interface](Implementing-the-Component-interface)
 - [Registering and using a component](Registering-and-using-a-component)
 - [Synchronizing components](Synchronizing-components)
+- [Migrating components (removing/renaming them)](Migrating-components-(removing-them-or-changing-their-ID))
 
 ## Advanced
 - [Making custom component providers](Making-custom-component-providers)
