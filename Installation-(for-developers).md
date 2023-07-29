@@ -11,24 +11,20 @@ dependencies {
 }
 ```
 
-## Ladysnake artifactory
+## Ladysnake Reposilite
 
-**As Jfrog is ending their free service for OSS projects, we have to move the maven repository before the 1st of July 2023.
-We will be updating this page as soon as the new maven is operational - you will then have to update your buildscripts with the new URL.**
-
-
-The current recommended way of getting the latest releases of Cardinal Components is to use the artifactory maven repository :
+The current recommended way of getting the latest releases of Cardinal Components API is to use the Ladysnake maven repository :
 
 ```gradle
 repositories {
     maven {
         name = "Ladysnake Mods"
-        url = 'https://ladysnake.jfrog.io/artifactory/mods'
+        url = 'https://maven.ladysnake.org/releases'
     }
 }
 ```
 
-This maven repository contains binaries for every version since 3.0.0-21w06a. It may eventually be replaced with the OnyxStudios maven if/when upload to the latter gets fixed.
+This maven repository contains binaries for every version since 3.0.0-21w06a.
 
 ## Jitpack
 
@@ -42,6 +38,19 @@ repositories {
     }
 }
 ```
+
+## Ladysnake artifactory
+
+```gradle
+repositories {
+    maven {
+        name = "Ladysnake Mods"
+        url = 'https://ladysnake.jfrog.io/artifactory/mods'
+    }
+}
+```
+
+This maven repository contained binaries for every version between 3.0.0-21w06a and 5.2.1. Due to JFrog Artifactory's free tier shutting down, it is now unavailable.
 
 ## Ladysnake bintray
 
