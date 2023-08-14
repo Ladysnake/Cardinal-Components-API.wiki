@@ -41,6 +41,19 @@ component.setPressure(0);
 BikeshedComponents.FLUID.sync(provider);
 ```
 
+### A note on registration
+
+Your component will only get ticked if it is known at registration time that it implements `TickingComponent`. If you are only implementing this interface on a component subclass, you will have to use a dedicated registration method on the factory:
+```java
+factory.beginRegistration(TargetClass.class, MyNonTickingComponent.KEY).impl(MyTickingImpl.class).end(MyTickingImpl::new);
+```
+or
+```java
+factory.register(MyNonTickingComponent.KEY, MyTickingImpl.class, MyTickingImpl::new);
+```
+(depending on the provider)
+
+
 ## Optimizing network usage
 Often, only a subset of the full data needs to be synchronized. To avoid unnecessarily bloated packets, you should override the `writeSyncPacket` and `applySyncPacket` methods:
 ```java
