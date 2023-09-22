@@ -1,3 +1,7 @@
+> **Note: This wiki has been deprecated in favor of [a new one on our website](https://ladysnake.org/wiki/cardinal-components-api). This page will not be updated.**
+> 
+> The current version of this page is located here: https://ladysnake.org/wiki/cardinal-components-api/dev-install
+
 There are several ways of getting Cardinal Components into your workspace, most involving just a few lines in your Gradle buildscript (`build.gradle` file). To minimize user inconvenience, it is also recommended to use the [Jar-in-Jar](https://fabricmc.net/wiki/tutorial:loader04x#nested_jars) mechanism provided by the Fabric toolchain to include Cardinal Components in your own builds, eliminating the need for manual install.
 
 Unless specified otherwise, the following block must be added to your `build.gradle` **after** the relevant `repositories` block:
