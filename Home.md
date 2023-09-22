@@ -1,3 +1,7 @@
+> **Note: This wiki has been deprecated in favor of [a new one on our website](https://ladysnake.org/wiki/cardinal-components-api). This page will not be updated.**
+> 
+> The current version of this page is located here: https://ladysnake.org/wiki/cardinal-components-api/landing
+
 ![Banner](https://raw.githubusercontent.com/OnyxStudios/Cardinal-Components-API/master/banner.svg)
 
 ## Description
